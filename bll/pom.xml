@@ -24,6 +24,10 @@
             <groupId>be.bstorm</groupId>
             <artifactId>cl</artifactId>
         </dependency>
+        <dependency>
+            <groupId>be.bstorm</groupId>
+            <artifactId>spec</artifactId>
+        </dependency>
     </dependencies>
 
     <properties>

@@ -12,16 +12,19 @@ CREATE SEQUENCE IF NOT EXISTS user__seq START WITH 1 INCREMENT BY 50;
 
 CREATE TABLE event_
 (
-    id                         BIGINT       NOT NULL,
-    created_at                 TIMESTAMP(6) WITHOUT TIME ZONE,
-    updated_at                 TIMESTAMP(6) WITHOUT TIME ZONE,
-    title                      VARCHAR(100) NOT NULL,
-    description                VARCHAR(500) NOT NULL,
-    date                       TIMESTAMP(6) WITHOUT TIME ZONE NOT NULL,
-    duration                   INTEGER      NOT NULL,
-    image                      VARCHAR(255),
-    organizer                  VARCHAR(255) NOT NULL,
-    event_type_id              BIGINT       NOT NULL,
+    id                BIGINT       NOT NULL,
+    created_at        TIMESTAMP(6) WITHOUT TIME ZONE,
+    updated_at        TIMESTAMP(6) WITHOUT TIME ZONE,
+    title             VARCHAR(100) NOT NULL,
+    description       VARCHAR(500) NOT NULL,
+    date              TIMESTAMP(6) WITHOUT TIME ZONE NOT NULL,
+    duration          INTEGER      NOT NULL,
+    image             VARCHAR(255),
+    organizer         VARCHAR(255) NOT NULL,
+    event_type_id     BIGINT       NOT NULL,
+    formatted_address VARCHAR(255) NOT NULL,
+    latitude          VARCHAR(255) NOT NULL,
+    longitude         VARCHAR(255) NOT NULL,
     CONSTRAINT pk_event_ PRIMARY KEY (id)
 );
 

@@ -42,10 +42,10 @@ public class Event extends BaseEntity<Long> {
     @Getter @Setter
     private String organizer;
 
-//    @Embedded
-//    @Getter
-//    @Setter
-//    private Address address;
+    @Embedded
+    @Getter
+    @Setter
+    private Address address;
 
     @Column(name = "event_type_id", nullable = false, insertable = false, updatable = false)
     @Getter @Setter
@@ -60,12 +60,13 @@ public class Event extends BaseEntity<Long> {
     @Setter
     private EventType eventType;
 
-    public Event(String title, String description, LocalDateTime date, Integer duration, String organizer, Long eventTypeId) {
+    public Event(String title, String description, LocalDateTime date, Integer duration, String organizer, Long eventTypeId, Address address) {
         this.title = title;
         this.description = description;
         this.date = date;
         this.duration = duration;
         this.organizer = organizer;
         this.eventTypeId = eventTypeId;
+        this.address = address;
     }
 }

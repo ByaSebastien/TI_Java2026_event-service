@@ -4,4 +4,4 @@ VALUES
     (nextval('event_type_seq'), NOW(), NOW(), 'Tournois', '★', '#FF6B6B'),
     (nextval('event_type_seq'), NOW(), NOW(), 'Picnic', '♣', '#4ECDC4'),
     (nextval('event_type_seq'), NOW(), NOW(), 'Conference', '♪', '#45B7D1')
-ON CONFLICT (name) DO NOTHING;
+    ON CONFLICT (name) DO NOTHING;
