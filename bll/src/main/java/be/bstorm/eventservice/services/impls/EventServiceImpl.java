@@ -5,6 +5,7 @@ import be.bstorm.eventservice.EventRepository;
 import be.bstorm.eventservice.EventTypeRepository;
 import be.bstorm.eventservice.entities.Event;
 import be.bstorm.eventservice.models.event.requests.EventRequest;
+import be.bstorm.eventservice.models.event.responses.EventDetailsResponse;
 import be.bstorm.eventservice.models.event.responses.EventIndexResponse;
 import be.bstorm.eventservice.services.EventService;
 import be.bstorm.eventservice.specifications.EventSpecification;
@@ -27,6 +28,11 @@ public class EventServiceImpl implements EventService {
     private final EventRepository eventRepository;
     private final EventTypeRepository eventTypeRepository;
     private final FileUtils fileUtils;
+
+    @Override
+    public EventDetailsResponse findById(Long id) {
+        return EventDetailsResponse.fromEvent(eventRepository.findByIdWithCategory(id).orElseThrow());
+    }
 
     @Override
     public Page<EventIndexResponse> findAll(Map<String, String> params, Pageable pageable) {

@@ -1,6 +1,7 @@
 package be.bstorm.eventservice.controllers;
 
 import be.bstorm.eventservice.models.event.requests.EventRequest;
+import be.bstorm.eventservice.models.event.responses.EventDetailsResponse;
 import be.bstorm.eventservice.models.event.responses.EventIndexResponse;
 import be.bstorm.eventservice.services.EventService;
 import jakarta.validation.Valid;
@@ -29,11 +30,17 @@ public class EventController {
             @RequestParam(required = false) Map<String, String> params,
             @RequestParam(required = false, defaultValue = "0") int page,
             @RequestParam(required = false, defaultValue = "10") int size,
-            @RequestParam(required = false, defaultValue = "id") String sort
+            @RequestParam(required = false, defaultValue = "date") String sort
             ){
 
         var eventPage = eventService.findAll(params, PageRequest.of(page, size, Sort.by(sort)));
         return ResponseEntity.ok(eventPage);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<EventDetailsResponse> findById(@PathVariable Long id){
+        var event = eventService.findById(id);
+        return ResponseEntity.ok(event);
     }
 
     @PostMapping(consumes = "multipart/form-data")
